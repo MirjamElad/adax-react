@@ -1,6 +1,6 @@
 {
   "name": "adax-react",
-  "version": "0.1.25",
+  "version": "0.1.26",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -28,6 +28,9 @@
   "keywords": [
     "react state management"
   ],
+  "overrides": {
+    "parse5": "^8.1.1"
+  },
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.26.0",
