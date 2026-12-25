@@ -11,7 +11,7 @@ npm install adax-react adax-core react react-dom   # web
 npm install adax-react adax-core                   # React Native
 ```
 
-`react-dom` is not needed by the library itself. React Native support has not been tried on a device or an emulator yet.
+`react-dom` is not needed by the library itself. For what has been checked with React Native, see [React Native](#react-native).
 
 ## Example
 
@@ -49,6 +49,16 @@ const Votes = () => {
 };
 ```
 
+## React Native
+
+Tested with React Native 0.87.1 (React 19.2.3) and adax-core 0.3.5, in Node only:
+
+- Jest with React Native's preset runs the packed package with the real adax-core, with `WeakRef` and `FinalizationRegistry` removed;
+- Metro bundles the packed package for iOS and Android;
+- TypeScript resolves its types in a React Native configuration.
+
+It has **not** been run on a device or an emulator, and Jest does not use the Hermes engine that React Native apps run on. Other React Native versions have not been tested.
+
 ## API
 
 `useSync(query, params?, options?)` returns the result of `query(params)`. The query runs again, and the component subscribes again, when `query` or `params` change.
@@ -71,4 +81,7 @@ npm ci
 npm test
 npm run build
 npm run test:dist   # checks the built package
+npm run test:native # React Native checks, after npm ci
 ```
+
+`test:native` has its own dependencies and lockfile in `test-native/`, which it installs itself. It needs Node 22.13 or later.

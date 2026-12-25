@@ -8,6 +8,8 @@ module.exports = {
       "<rootDir>/test/__fixtures__",
       "<rootDir>/node_modules",
       "<rootDir>/dist",
+      // React Native tests with their own tooling: npm run test:native
+      "<rootDir>/test-native",
   ],
   // Use TypeScript as the testing language
   transform: {
