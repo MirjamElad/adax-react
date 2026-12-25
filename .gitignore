@@ -55,6 +55,7 @@ jspm_packages/
 
 # Generated lock files (depending on the package manager you use)
 package-lock.json
+!test-native/package-lock.json
 yarn.lock
 .pnpm-lock.yaml
 

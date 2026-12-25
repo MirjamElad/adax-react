@@ -19,5 +19,5 @@
         "adax-core/*": ["./node_modules/adax-core/dist/*"]
       }
     },
-    "exclude": ["node_modules"]
+    "exclude": ["node_modules", "test-native"]
 }
