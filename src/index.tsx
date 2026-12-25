@@ -56,7 +56,7 @@ export const useSync = <FnType extends (x: any) => any>(
     forceUpdate((d) => d + 1);
   };
   useEffect(() => {
-    const { on, off } = subscribe(readTrigger, readFn, paramsObj, {...options, skipInitialQuerying: skip});
+    const { on, off, result: atSubscribe } = subscribe(readTrigger, readFn, paramsObj, {...options, skipInitialQuerying: skip});
     on();
     if (isCleanedUp.current) {
       //cleanedUp function called and this code line reached. 
@@ -68,6 +68,14 @@ export const useSync = <FnType extends (x: any) => any>(
         writeFn: undefined,
         writeParamsObj: undefined
       });
+    } else if (!skip && atSubscribe) {
+      // A write between the first render and on() is not delivered, so show what
+      // subscribe() has just read. An object may have been changed in place, which
+      // comparing references cannot show: it is always rendered again.
+      const { data } = atSubscribe;
+      if ((typeof data === 'object' && data !== null) || !Object.is(data, result.current)) {
+        readTrigger(atSubscribe);
+      }
     }
     return () => {
       isCleanedUp.current = true;
