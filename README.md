@@ -2,13 +2,16 @@
 
 The React adapter for [adax-core](https://github.com/MirjamElad/adax-core): a `useSync` hook that keeps a component showing the current result of a query.
 
-It works in web apps (React 16.8 or later, tested with 18.3 and 19.3) with adax-core 0.3.5 or later (earlier versions can leave stale data on screen).
+It works with React on the web and with React Native (React 16.8 or later, tested on the web with 18.3 and 19.3) with adax-core 0.3.5 or later (earlier versions can leave stale data on screen).
 
 ## Install
 
 ```sh
-npm install adax-react adax-core react react-dom
+npm install adax-react adax-core react react-dom   # web
+npm install adax-react adax-core                   # React Native
 ```
+
+`react-dom` is not needed by the library itself. React Native support has not been tried on a device or an emulator yet.
 
 ## Example
 
@@ -32,6 +35,19 @@ createRoot(document.getElementById('root')!).render(<Votes />);
 ```
 
 `trigger` runs the mutator, then updates the components whose query result changed. Define queries and mutators outside components: they are recognised by identity. A query defined inside a component subscribes again on every render, and if it returns an object the component renders endlessly.
+
+In React Native the hook is used in the same way:
+
+```tsx
+import React from 'react';
+import { Pressable, Text } from 'react-native';
+import { useSync, trigger } from 'adax-react';
+
+const Votes = () => {
+  const votes = useSync(getVotes);
+  return <Pressable onPress={() => trigger(vote, null)}><Text>Votes: {votes}</Text></Pressable>;
+};
+```
 
 ## API
 
