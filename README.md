@@ -2,7 +2,7 @@
 
 The React adapter for [adax-core](https://github.com/MirjamElad/adax-core): a `useSync` hook that keeps a component showing the current result of a query.
 
-It works in web apps (React 16.8 or later, tested with 18.3) with adax-core 0.3.5 or later (earlier versions can leave stale data on screen).
+It works in web apps (React 16.8 or later, tested with 18.3 and 19.3) with adax-core 0.3.5 or later (earlier versions can leave stale data on screen).
 
 ## Install
 
