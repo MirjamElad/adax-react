@@ -2,7 +2,7 @@
 
 The React adapter for [adax-core](https://github.com/MirjamElad/adax-core): a `useSync` hook that keeps a component showing the current result of a query.
 
-It works in web apps (React 16.8 or later, tested with 18.3) with adax-core 0.2.20 or later (tested with 0.3.5).
+It works in web apps (React 16.8 or later, tested with 18.3) with adax-core 0.3.5 or later (earlier versions can leave stale data on screen).
 
 ## Install
 
@@ -31,7 +31,7 @@ const Votes = () => {
 createRoot(document.getElementById('root')!).render(<Votes />);
 ```
 
-`trigger` runs the mutator, then updates the components whose query result changed. Define queries and mutators outside components: they are recognised by identity.
+`trigger` runs the mutator, then updates the components whose query result changed. Define queries and mutators outside components: they are recognised by identity. A query defined inside a component subscribes again on every render, and if it returns an object the component renders endlessly.
 
 ## API
 
