@@ -12,6 +12,9 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ["react", "adax-core"],
+      // Re-exports as plain assignments: Node's ESM loader cannot see the names
+      // behind rollup's default getters.
+      output: { externalLiveBindings: false },
     },
   },
 });

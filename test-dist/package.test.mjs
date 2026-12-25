@@ -24,6 +24,13 @@ test('import of the ES module gives the public functions', async () => {
   for (const name of NAMES) assert.equal(typeof lib[name], 'function', name);
 });
 
+// Node has no "exports" field to follow here, so an ESM `import 'adax-react'`
+// loads main, a CommonJS file, and only gets the names Node can see in it.
+test('import of main in Node gives the named functions', async () => {
+  const lib = await import(new URL(pkg.main, root));
+  for (const name of NAMES) assert.equal(typeof lib[name], 'function', name);
+});
+
 test('tests and the sample app are not built into dist', () => {
   const stray = readdirSync(new URL('dist/', root)).filter((f) => ['__tests__', 'TestApp'].includes(f));
   assert.deepEqual(stray, []);
