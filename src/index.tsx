@@ -5,6 +5,8 @@ export { trigger, addRule, removeRule } from 'adax-core';
 
 export interface QueryOptions extends QO {
   dependencyArray?: any[];
+  /** @deprecated misspelling of skipInitialQuerying, still accepted */
+  skipInitalQuerying?: boolean;
 };
 
 const getDependencyArray = (readFn: Function, paramsObj?: any, options: QueryOptions = {}) => {
@@ -45,7 +47,8 @@ export const useSync = <FnType extends (x: any) => any>(
   options: QueryOptions = {}
 ): Readonly<ReturnType<FnType>> => {
   const [_, forceUpdate] = useState<number>(0);
-  const result = useRef<ReturnType<FnType>>(options?.skipInitalQuerying ? undefined : readFn(paramsObj));
+  const skip = !!(options.skipInitialQuerying ?? options.skipInitalQuerying);
+  const result = useRef<ReturnType<FnType>>(skip ? undefined : readFn(paramsObj));
   const isCleanedUp = useRef(false);
   const paramsArr = getDependencyArray(readFn, paramsObj, options);
   const readTrigger = (res: Result) => {
@@ -53,13 +56,13 @@ export const useSync = <FnType extends (x: any) => any>(
     forceUpdate((d) => d + 1);
   };
   useEffect(() => {
-    const { on, off } = subscribe(readTrigger, readFn, paramsObj, {...options, skipInitalQuerying: true});
+    const { on, off } = subscribe(readTrigger, readFn, paramsObj, {...options, skipInitialQuerying: skip});
     on();
     if (isCleanedUp.current) {
       //cleanedUp function called and this code line reached. 
       //  I.e. paramsArr dependency array changed! Thus we must re-initiate the results!
       readTrigger({
-        data: options?.skipInitalQuerying ? undefined : readFn(paramsObj),
+        data: skip ? undefined : readFn(paramsObj),
         prevData: result.current ?? undefined,
         version: 0,
         writeFn: undefined,
